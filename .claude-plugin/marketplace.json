@@ -1,0 +1,12 @@
+{
+  "name": "chabrym-agents",
+  "owner": {
+    "name": "ChabryM",
+    "url": "https://github.com/ChabryM"
+  },
+  "metadata": {
+    "description": "Production-ready AI agents (Claude skills) for business operations and product teams. Install only the agents you need.",
+    "version": "0.1.0"
+  },
+  "plugins": []
+}
