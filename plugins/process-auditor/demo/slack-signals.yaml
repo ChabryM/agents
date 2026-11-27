@@ -1,0 +1,51 @@
+# Fictional, aggregated and anonymous Slack evidence for demo mode.
+# Counts are messages asking about the theme in public channels over the last 90 days.
+# No names and no message text are stored, by design.
+period_days: 90
+channels_scanned: ["#ask-people", "#general", "#new-joiners", "#managers"]
+signals:
+  - theme: Laptop or accounts not ready on day one
+    stage: preboard
+    related_process: 03-preparation-arrivee
+    count: 14
+    channels: 2
+  - theme: "When does my trial period end?"
+    stage: onboard
+    related_process: 05-fin-periode-essai
+    count: 9
+    channels: 2
+  - theme: Manager asking how to renew a trial period, close to the deadline
+    stage: onboard
+    related_process: 05-fin-periode-essai
+    count: 4
+    channels: 1
+  - theme: Status of a training request (all before the September 2026 change)
+    stage: develop
+    related_process: 06-demande-formation
+    count: 2
+    channels: 1
+  - theme: "Are internal roles posted somewhere?"
+    stage: develop
+    related_process: 07-internal-mobility
+    count: 5
+    channels: 2
+  - theme: Interviewer asking for the previous rounds' feedback before their own interview
+    stage: recruit
+    related_process: 02-interview-scorecards
+    count: 8
+    channels: 2
+  - theme: Which scorecard to use for a new role
+    stage: recruit
+    related_process: 02-interview-scorecards
+    count: 5
+    channels: 1
+  - theme: Equipment return and last payslip after leaving
+    stage: offboard
+    related_process: 12-depart-collaborateur
+    count: 7
+    channels: 1
+  - theme: Who to ask about a resignation
+    stage: offboard
+    related_process: 12-depart-collaborateur
+    count: 3
+    channels: 1

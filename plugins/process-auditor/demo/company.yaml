@@ -1,0 +1,21 @@
+# Fictional company used in demo mode. Any resemblance to a real company is unintended.
+company_name: Halden Robotics
+description: Deep-tech hardware scale-up building autonomous inspection robots
+location: Paris, France
+headcount: 152
+hires_last_12_months: 41
+leavers_last_12_months: 17
+people_team:
+  - name: Claire Morel
+    role: Head of People
+  - name: Julien Petit
+    role: HR Business Partner
+  - name: Inès Haddad
+    role: Talent Acquisition Lead
+  - name: Sophie Martin
+    role: HR Operations & Payroll
+tools:
+  documentation: Notion (People teamspace)
+  chat: Slack
+report_language: en
+journey: employee-journey (config/journey.default.yaml)

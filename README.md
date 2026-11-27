@@ -9,7 +9,7 @@ Each agent is a skill: a documented method, deliverable templates and test cases
 
 | Agent | What it does | Version |
 |---|---|---|
-| *Coming soon* | The first agents are being tested and will be released here. | – |
+| [process-auditor](plugins/process-auditor) | Audits People processes along the employee journey, scores each one from 1 to 5 with evidence, shows a journey heatmap and prepares the talk with the owner of a weak process. | 1.0.0 |
 
 ## Install
 
@@ -45,6 +45,8 @@ plugins/
         ├── references/                ← templates and context
         └── evals/evals.json           ← test cases
 ```
+
+A plugin can also hold several skills, agents, config and templates, like `process-auditor`.
 
 ## Custom agents
 

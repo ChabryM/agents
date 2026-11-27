@@ -1,0 +1,14 @@
+# Settings filled in by the `initialize` skill.
+# A copy is saved as `process-auditor/settings.yaml` in the user's working folder
+# (see README, "Where settings and results are kept").
+
+company_name: ""
+user_name: ""
+team_name: ""
+report_language: ""        # e.g. fr, en
+sources:
+  notion: { connected: false, scope: "People", root_pages: [], teamspaces: [] }   # where the processes live
+  slack:  { connected: false, channels: [], skipped: false }                      # public channels used as evidence; skipped: true = continue without Slack, don't ask again
+notify_on_slack: false     # private message to the user when a long analysis ends
+mode: demo                 # demo | live
+artifact_id: process-auditor-journey   # the one journey artifact, updated at each step

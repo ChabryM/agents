@@ -1,0 +1,1220 @@
+{
+  "company": "Halden Robotics",
+  "team": "People team",
+  "audited_on": "2026-11-26",
+  "journey": "Employee journey",
+  "stages": [
+    {
+      "id": "attract",
+      "name": "Attract",
+      "gap": "No documented process: employer brand, job posting and referrals are not written anywhere."
+    },
+    {
+      "id": "recruit",
+      "name": "Recruit"
+    },
+    {
+      "id": "preboard",
+      "name": "Pre-board"
+    },
+    {
+      "id": "onboard",
+      "name": "Onboard"
+    },
+    {
+      "id": "develop",
+      "name": "Develop"
+    },
+    {
+      "id": "perform",
+      "name": "Perform & reward"
+    },
+    {
+      "id": "engage",
+      "name": "Engage & retain"
+    },
+    {
+      "id": "offboard",
+      "name": "Offboard & alumni"
+    }
+  ],
+  "coverage": {
+    "teamspaces": [
+      "People",
+      "Company wiki",
+      "Managers"
+    ],
+    "searches": 96,
+    "pages_read": 41,
+    "databases_read": 2,
+    "stages": {
+      "attract": {
+        "confidence": "medium",
+        "note": "Nothing found on employer brand or job posts."
+      },
+      "recruit": {
+        "confidence": "high",
+        "note": "Two process pages in the People teamspace, linked from the HR wiki."
+      },
+      "preboard": {
+        "confidence": "high",
+        "note": "One process page and an older 2023 copy, merged."
+      },
+      "onboard": {
+        "confidence": "high",
+        "note": "The 30/60/90 page, and a section of the Manuel RH page."
+      },
+      "develop": {
+        "confidence": "high",
+        "note": "Training request form page and the internal mobility page."
+      },
+      "perform": {
+        "confidence": "high",
+        "note": "Annual review and salary review pages, listed in the HR wiki database."
+      },
+      "engage": {
+        "confidence": "high",
+        "note": "Engagement survey page, and a section of the Manuel RH page."
+      },
+      "offboard": {
+        "confidence": "high",
+        "note": "One short page; no exit interview found anywhere."
+      }
+    }
+  },
+  "processes": [
+    {
+      "id": "01-recrutement",
+      "title": "Processus de recrutement",
+      "section": "",
+      "stage": "recruit",
+      "language": "fr",
+      "last_edited": "2026-09-12",
+      "owner": {
+        "name": "Inès Haddad",
+        "found_from": "owner_field"
+      },
+      "copies": [],
+      "levels": {
+        "clarity": 4,
+        "experience": 4,
+        "automation": 3
+      },
+      "score": 4,
+      "confidence": "high",
+      "summary": "A solid, owned process with a deadline at almost every step, candidates included. Only the candidate's own view is not measured.",
+      "evidence": [
+        {
+          "area": "clarity",
+          "type": "good",
+          "finding": "Clear owner, trigger (approved headcount plan) and end point (signed offer handed to HR Ops).",
+          "location": "header"
+        },
+        {
+          "area": "clarity",
+          "type": "good",
+          "finding": "Most steps have a deadline (manager interview within 5 working days, debrief within 48 h).",
+          "location": "Étapes, steps 4 and 7"
+        },
+        {
+          "area": "experience",
+          "type": "good",
+          "finding": "Every candidate gets an answer within 5 working days after each step.",
+          "location": "Retours aux candidats"
+        },
+        {
+          "area": "experience",
+          "type": "gap",
+          "finding": "Only time to hire and offer acceptance are measured: nothing tells how candidates or hiring managers experience it.",
+          "location": "Indicateurs suivis"
+        },
+        {
+          "area": "automation",
+          "type": "good",
+          "finding": "Candidates are tracked in the ATS and the offer is sent by e-signature; but the 5-day answer rule and the reference checks rely on people remembering.",
+          "location": "Étapes, Retours aux candidats"
+        }
+      ],
+      "automation_ideas": [
+        {
+          "step": "Manager interview within 5 working days",
+          "idea": "ATS reminder to the manager after 3 days, escalated to Inès after 5",
+          "tool": "ATS"
+        },
+        {
+          "step": "Answer to candidates within 5 days",
+          "idea": "Automatic status email from the ATS when a stage closes, with a personal note added for interviewed candidates",
+          "tool": "ATS"
+        },
+        {
+          "step": "Hand-over to HR Ops",
+          "idea": "Signed offer automatically creates the arrival file for pre-boarding",
+          "tool": "ATS + HR system"
+        }
+      ],
+      "slack": [],
+      "issues": [
+        "No candidate or hiring-manager experience measure"
+      ],
+      "fixes": [
+        "Add a 3-question candidate survey after the final step",
+        "Ask hiring managers for a 1-line rating at each hire",
+        "Review both every quarter with the time-to-hire figure"
+      ],
+      "interview": {
+        "hypotheses": [
+          "The 5-day answer rule holds for engineering roles but slips for hardware roles",
+          "Hiring managers would value a weekly pipeline digest"
+        ],
+        "questions": [
+          "Walk me through the last hire you closed: where did it slow down?",
+          "How often is the 5-day answer rule missed, and why?",
+          "What do candidates say when they decline an offer?",
+          "Which step would you remove if you could?"
+        ],
+        "signals": [
+          "Answers to candidates sent after more than 5 days",
+          "Time to hire very different between teams"
+        ]
+      }
+    },
+    {
+      "id": "02-interview-scorecards",
+      "title": "Interview scorecards",
+      "section": "",
+      "stage": "recruit",
+      "language": "en",
+      "last_edited": "2026-05-20",
+      "owner": {
+        "name": "Inès Haddad",
+        "found_from": "owner_field"
+      },
+      "copies": [],
+      "levels": {
+        "clarity": 2,
+        "experience": 2,
+        "automation": 3
+      },
+      "score": 2,
+      "confidence": "high",
+      "summary": "Interviewers in later rounds, including the hiring manager, go into their interview blind: scorecards stay hidden until the debrief. Hiding scores avoids bias, but nothing else is handed over either.",
+      "evidence": [
+        {
+          "area": "clarity",
+          "type": "good",
+          "finding": "Owner, trigger (role kick-off) and end point (scorecards submitted before the debrief) are written.",
+          "location": "header"
+        },
+        {
+          "area": "clarity",
+          "type": "gap",
+          "finding": "No handoff between rounds: scorecards are 'only visible to the recruiter until the debrief', and nothing replaces them for the next interviewer.",
+          "location": "Who can see the scorecards"
+        },
+        {
+          "area": "clarity",
+          "type": "gap",
+          "finding": "'Each hiring team defines its own criteria': no shared core, only an Engineering example.",
+          "location": "How it works"
+        },
+        {
+          "area": "experience",
+          "type": "gap",
+          "finding": "The hiring manager meets the candidate without knowing what was already tested or what earlier interviewers wanted checked, so questions get repeated and doubts are not followed up.",
+          "location": "Who can see the scorecards"
+        },
+        {
+          "area": "experience",
+          "type": "signal",
+          "finding": "8 Slack messages in 90 days from interviewers asking for the previous rounds' feedback just before their own interview, plus 5 on which scorecard to use.",
+          "location": "Slack #ask-people, #managers"
+        },
+        {
+          "area": "automation",
+          "type": "gap",
+          "finding": "Scorecards are filled in the ATS, but nothing reminds interviewers and nothing passes context to the next round.",
+          "location": "How it works"
+        }
+      ],
+      "automation_ideas": [
+        {
+          "step": "After each interview",
+          "idea": "ATS asks for the 3-line handoff note and blocks booking the next round until it is in",
+          "tool": "ATS"
+        },
+        {
+          "step": "Scorecard before the debrief",
+          "idea": "Automatic reminder 24 h after each interview",
+          "tool": "ATS"
+        }
+      ],
+      "slack": [
+        {
+          "theme": "Interviewer asking for the previous rounds' feedback before their interview",
+          "count": 8
+        },
+        {
+          "theme": "Which scorecard to use for a new role",
+          "count": 5
+        }
+      ],
+      "issues": [
+        "Later interviewers, including the hiring manager, get no context from earlier rounds",
+        "Candidates are asked the same questions twice",
+        "Criteria differ by team"
+      ],
+      "fixes": [
+        "Keep scores hidden, but share a 3-line handoff note after each round: what was tested, strong points, what to dig into next",
+        "Make the handoff note a required field in the ATS before the next interview can be booked",
+        "Create a shared core of 3 company-wide criteria plus team-specific ones"
+      ],
+      "interview": {
+        "hypotheses": [
+          "Hiding scorecards was meant to avoid bias, but it also hides what the next interviewer needs to know",
+          "Hiring managers spend the first minutes of their interview re-covering ground"
+        ],
+        "questions": [
+          "Why were scorecards hidden until the debrief? What problem did it solve?",
+          "How does a hiring manager prepare for a final-round interview today?",
+          "Have candidates said they were asked the same questions twice?",
+          "Would a short handoff note without scores keep the anti-bias benefit?"
+        ],
+        "signals": [
+          "Interviewers asking for feedback on Slack just before an interview",
+          "Debriefs where a doubt from round one was never checked"
+        ]
+      }
+    },
+    {
+      "id": "03-preparation-arrivee",
+      "title": "Préparation de l'arrivée (IT & admin)",
+      "section": "",
+      "stage": "preboard",
+      "language": "fr",
+      "last_edited": "2025-11-20",
+      "owner": {
+        "name": "Sophie Martin",
+        "found_from": "last_editor"
+      },
+      "copies": [
+        {
+          "title": "Préparation de l'arrivée",
+          "url": "",
+          "last_edited": "2023-03-07"
+        }
+      ],
+      "levels": {
+        "clarity": 2,
+        "experience": 1,
+        "automation": 2
+      },
+      "score": 2,
+      "confidence": "high",
+      "summary": "A to-do list with no owner and no dates. New joiners often start without a laptop or accounts.",
+      "evidence": [
+        {
+          "area": "clarity",
+          "type": "gap",
+          "finding": "No owner field; the page is a list without an order or deadlines.",
+          "location": "whole page"
+        },
+        {
+          "area": "clarity",
+          "type": "gap",
+          "finding": "'Informer l'IT de l'arrivée': no date, no channel, no confirmation that IT received it.",
+          "location": "IT"
+        },
+        {
+          "area": "clarity",
+          "type": "gap",
+          "finding": "No end point: nothing says when the arrival is 'ready'.",
+          "location": "whole page"
+        },
+        {
+          "area": "clarity",
+          "type": "gap",
+          "finding": "Two versions of this page exist: an older, shorter copy from March 2023 ('Préparation de l'arrivée') is still open to everyone. Which one is right?",
+          "location": "copies"
+        },
+        {
+          "area": "experience",
+          "type": "signal",
+          "finding": "14 Slack messages in 90 days about laptops or accounts not ready on day one (cap: experience at most 2).",
+          "location": "Slack #new-joiners, #ask-people"
+        },
+        {
+          "area": "automation",
+          "type": "gap",
+          "finding": "Mostly manual: the employee is created in the HR system, but 'Informer l'IT', 'Commander le matériel' and 'Demander un badge' are done by hand, with no date and no confirmation.",
+          "location": "IT, Badge et bureau"
+        }
+      ],
+      "automation_ideas": [
+        {
+          "step": "Signed offer",
+          "idea": "Signature triggers the IT, equipment and badge requests with the start date, dated D-15",
+          "tool": "HR system or form + Slack workflow"
+        },
+        {
+          "step": "Ready for day one",
+          "idea": "Checklist with a status per item and an automatic alert at D-5 if something is not ready",
+          "tool": "HR system or form"
+        },
+        {
+          "step": "Welcome email",
+          "idea": "Scheduled send the week before the start date",
+          "tool": "HR system"
+        }
+      ],
+      "slack": [
+        {
+          "theme": "Laptop or accounts not ready on day one",
+          "count": 14
+        }
+      ],
+      "issues": [
+        "No owner",
+        "Two versions of the page: an older 2023 copy is still in use",
+        "No dates: IT is told 'at some point'",
+        "No 'ready' check before day one",
+        "Hardware lab safety training not scheduled"
+      ],
+      "fixes": [
+        "Name one owner for the whole arrival",
+        "Work back from the start date: IT request at D-15, equipment confirmed at D-5",
+        "Add a 'ready for day one' check at D-2, shared with the manager",
+        "Archive the 2023 copy and link to this page from it"
+      ],
+      "interview": {
+        "hypotheses": [
+          "IT is informed too late because the request depends on someone remembering",
+          "Equipment orders take longer than the time between signature and start date"
+        ],
+        "questions": [
+          "How do you find out that a new person is arriving?",
+          "How many days before the start does IT usually hear about it?",
+          "Who notices first when a laptop is missing on day one?",
+          "What would a 'ready' check look like for you?"
+        ],
+        "signals": [
+          "IT requests sent less than a week before the start",
+          "Day-one tickets about accounts"
+        ]
+      }
+    },
+    {
+      "id": "04-integration-30-60-90",
+      "title": "Parcours d'intégration 30/60/90",
+      "section": "",
+      "stage": "onboard",
+      "language": "fr",
+      "last_edited": "2026-07-01",
+      "owner": {
+        "name": "Julien Petit",
+        "found_from": "owner_field"
+      },
+      "copies": [],
+      "levels": {
+        "clarity": 4,
+        "experience": 3,
+        "automation": 4
+      },
+      "score": 4,
+      "confidence": "high",
+      "summary": "The best-documented process on the journey. The buddy is only 'recommended', so the experience depends on the manager.",
+      "evidence": [
+        {
+          "area": "clarity",
+          "type": "good",
+          "finding": "Owner, trigger, end point, milestones with owners and templates; updated in July 2026.",
+          "location": "header, Jalons"
+        },
+        {
+          "area": "clarity",
+          "type": "good",
+          "finding": "Automatic Slack reminders 3 days before each milestone.",
+          "location": "Rappels"
+        },
+        {
+          "area": "experience",
+          "type": "gap",
+          "finding": "The buddy is 'recommandé', not guaranteed: some new joiners have none.",
+          "location": "Le buddy"
+        },
+        {
+          "area": "experience",
+          "type": "good",
+          "finding": "Satisfaction measured at D+90 (4.1/5) and reports reviewed every quarter.",
+          "location": "Mesure"
+        },
+        {
+          "area": "automation",
+          "type": "good",
+          "finding": "Automatic Slack reminder to the manager 3 days before each milestone; Notion templates for each check-in.",
+          "location": "Rappels, Jalons"
+        }
+      ],
+      "automation_ideas": [
+        {
+          "step": "Buddy",
+          "idea": "Buddy assigned in the HR system before day one, with an automatic intro message",
+          "tool": "HR system + Slack workflow"
+        },
+        {
+          "step": "D+90 survey",
+          "idea": "Send the satisfaction survey automatically at D+90 and feed results to the quarterly review",
+          "tool": "Survey tool"
+        }
+      ],
+      "slack": [],
+      "issues": [
+        "Buddy optional in practice",
+        "Depends on the quality of pre-boarding (see Pre-board)"
+      ],
+      "fixes": [
+        "Make the buddy mandatory and assign it before day one",
+        "Add one question on pre-boarding to the D+90 survey"
+      ],
+      "interview": {
+        "hypotheses": [
+          "About a third of new joiners have no buddy",
+          "Low D+90 scores come from day-one equipment issues, not from this process"
+        ],
+        "questions": [
+          "How many new joiners had a buddy this year?",
+          "What do the lowest D+90 scores have in common?",
+          "What did you change after the last quarterly review?"
+        ],
+        "signals": [
+          "New joiners without a buddy rating lower at D+90"
+        ]
+      }
+    },
+    {
+      "id": "05-fin-periode-essai",
+      "title": "Manuel RH · Fin de période d'essai",
+      "section": "Fin de période d'essai",
+      "stage": "onboard",
+      "language": "fr",
+      "last_edited": "2025-02-10",
+      "owner": {
+        "name": "Sophie Martin",
+        "found_from": "owner_field"
+      },
+      "copies": [],
+      "levels": {
+        "clarity": 2,
+        "experience": 1,
+        "automation": 2
+      },
+      "score": 2,
+      "confidence": "high",
+      "summary": "No trigger before a legal deadline: the process relies on managers remembering. A high-risk process.",
+      "evidence": [
+        {
+          "area": "clarity",
+          "type": "gap",
+          "finding": "'Le manager pense à faire un point': no trigger, no reminder, no date (cap: clarity at most 2).",
+          "location": "Ce qu'il faut faire"
+        },
+        {
+          "area": "clarity",
+          "type": "gap",
+          "finding": "Not edited for 21 months: flagged as possibly outdated.",
+          "location": "page properties"
+        },
+        {
+          "area": "experience",
+          "type": "gap",
+          "finding": "Renewal requires the employee's written agreement before the end of the initial period, but nothing ensures it is prepared in time.",
+          "location": "Ce qu'il faut faire, point 3"
+        },
+        {
+          "area": "experience",
+          "type": "signal",
+          "finding": "9 Slack questions 'when does my trial period end?' and 4 managers asking how to renew close to the deadline.",
+          "location": "Slack #ask-people, #managers"
+        },
+        {
+          "area": "automation",
+          "type": "gap",
+          "finding": "Letter templates exist in Drive, but nothing computes the end date or reminds anyone before a legal deadline: 'Le manager pense à faire un point'.",
+          "location": "Ce qu'il faut faire"
+        }
+      ],
+      "automation_ideas": [
+        {
+          "step": "End date",
+          "idea": "HR system computes each end date from the contract type and reminds the manager 3 weeks before",
+          "tool": "HR system"
+        },
+        {
+          "step": "Renewal letter",
+          "idea": "Letter generated from the template and sent for e-signature in one click",
+          "tool": "e-signature"
+        }
+      ],
+      "slack": [
+        {
+          "theme": "When does my trial period end?",
+          "count": 9
+        },
+        {
+          "theme": "Manager asking how to renew close to the deadline",
+          "count": 4
+        }
+      ],
+      "issues": [
+        "No trigger before a legal deadline",
+        "Employees don't know their own end date",
+        "Templates stored outside Notion"
+      ],
+      "fixes": [
+        "Automatic reminder to the manager 3 weeks before the end date, from the HR system",
+        "Tell the employee their end date in the 30-day check-in",
+        "Link this process to the 30/60/90 milestones"
+      ],
+      "interview": {
+        "hypotheses": [
+          "Some trial periods have ended by default because nobody decided in time",
+          "Managers don't know the notice periods for ending a trial period"
+        ],
+        "questions": [
+          "In the last 12 months, how many renewals were asked for in the last week?",
+          "Has a trial period ever ended without a decision?",
+          "Where do you see each person's end date today?",
+          "Could the HR system send the reminder?"
+        ],
+        "signals": [
+          "Renewal letters signed in the last days",
+          "Employees asking their own end date on Slack"
+        ]
+      }
+    },
+    {
+      "id": "06-demande-formation",
+      "title": "Demande de formation",
+      "section": "",
+      "stage": "develop",
+      "language": "fr",
+      "last_edited": "2026-09-08",
+      "owner": {
+        "name": "Julien Petit",
+        "found_from": "owner_field"
+      },
+      "copies": [],
+      "levels": {
+        "clarity": 4,
+        "experience": 4,
+        "automation": 4
+      },
+      "score": 4,
+      "confidence": "high",
+      "summary": "Fixed this year: managers now approve most requests alone and employees see the status of their request. Waiting dropped from about 3 weeks to 4 days.",
+      "evidence": [
+        {
+          "area": "clarity",
+          "type": "good",
+          "finding": "Owner, trigger, end point, and approval rules by amount (manager alone under €1,500 within the team budget).",
+          "location": "header, Étapes"
+        },
+        {
+          "area": "clarity",
+          "type": "good",
+          "finding": "Updated in September 2026, with the history of what changed and why.",
+          "location": "Historique"
+        },
+        {
+          "area": "experience",
+          "type": "good",
+          "finding": "Answer target of 5 working days, 4 days on average in Q3 2026; status visible to the employee.",
+          "location": "Délais et suivi"
+        },
+        {
+          "area": "experience",
+          "type": "good",
+          "finding": "Slack questions about request status fell to 2 in 90 days, all before the change.",
+          "location": "Slack #ask-people"
+        },
+        {
+          "area": "experience",
+          "type": "gap",
+          "finding": "Nothing checks afterwards whether the training was useful.",
+          "location": "Étapes, step 5"
+        },
+        {
+          "area": "automation",
+          "type": "good",
+          "finding": "Notion form, team budgets visible in real time, and a status the employee can follow.",
+          "location": "Étapes, Délais et suivi"
+        }
+      ],
+      "automation_ideas": [
+        {
+          "step": "After the training",
+          "idea": "Automatic 2-question check one month later (useful? applied?)",
+          "tool": "Form"
+        },
+        {
+          "step": "Certificate",
+          "idea": "Attendance certificate uploaded through the form instead of emailed to HR",
+          "tool": "Form + HR system"
+        }
+      ],
+      "slack": [
+        {
+          "theme": "Status of a training request (before the change)",
+          "count": 2
+        }
+      ],
+      "issues": [
+        "No check of whether the training was useful"
+      ],
+      "fixes": [
+        "Ask 2 questions one month after each training (useful? applied?)",
+        "Share the yearly results with managers to guide next year's requests"
+      ],
+      "interview": {
+        "hypotheses": [
+          "Delegating budgets to managers is what cut the waiting time",
+          "Some trainings are rarely applied afterwards"
+        ],
+        "questions": [
+          "What made the September change possible?",
+          "Have managers overspent their budgets?",
+          "How would you know if a training was worth it?"
+        ],
+        "signals": [
+          "Budgets used up early in the year",
+          "Employees unable to say what they applied"
+        ]
+      }
+    },
+    {
+      "id": "07-internal-mobility",
+      "title": "Internal mobility",
+      "section": "",
+      "stage": "develop",
+      "language": "en",
+      "last_edited": "2024-10-02",
+      "owner": {
+        "name": "Claire Morel",
+        "found_from": "last_editor"
+      },
+      "copies": [],
+      "levels": {
+        "clarity": 1,
+        "experience": 2,
+        "automation": 1
+      },
+      "score": 1,
+      "confidence": "medium",
+      "summary": "Half a page of good intentions. No steps, no owner, no timeline: moves depend on who you know.",
+      "evidence": [
+        {
+          "area": "clarity",
+          "type": "gap",
+          "finding": "'Talk to your manager first… we will see what is possible': no steps, no owner, no end point.",
+          "location": "whole page"
+        },
+        {
+          "area": "clarity",
+          "type": "gap",
+          "finding": "Not edited for more than 2 years.",
+          "location": "page properties"
+        },
+        {
+          "area": "experience",
+          "type": "gap",
+          "finding": "'Open roles are usually shared internally': no place or timing where employees can see them.",
+          "location": "paragraph 3"
+        },
+        {
+          "area": "experience",
+          "type": "signal",
+          "finding": "5 Slack questions asking whether internal roles are posted somewhere.",
+          "location": "Slack #general, #ask-people"
+        },
+        {
+          "area": "automation",
+          "type": "gap",
+          "finding": "No tool at all: 'talk to your manager… reach out to the People team'.",
+          "location": "whole page"
+        }
+      ],
+      "automation_ideas": [
+        {
+          "step": "Open roles",
+          "idea": "Internal job board fed automatically by the ATS one week before external posting",
+          "tool": "ATS"
+        },
+        {
+          "step": "First conversation",
+          "idea": "Confidential request form that notifies the People team",
+          "tool": "Form"
+        }
+      ],
+      "slack": [
+        {
+          "theme": "Are internal roles posted somewhere?",
+          "count": 5
+        }
+      ],
+      "issues": [
+        "No process at all",
+        "Open roles not visible",
+        "Employees must go through their manager first, which can discourage them"
+      ],
+      "fixes": [
+        "Publish open roles internally one week before external posting",
+        "Write a 5-step process with an owner",
+        "Allow a confidential first talk with the People team"
+      ],
+      "interview": {
+        "hypotheses": [
+          "People leave for roles that existed internally",
+          "Managers sometimes slow down moves out of their team"
+        ],
+        "questions": [
+          "How many internal moves happened this year, and how did they start?",
+          "Do you know of people who left for a role we were hiring for?",
+          "Would a confidential first conversation with People change anything?"
+        ],
+        "signals": [
+          "Exit interviews mentioning lack of growth",
+          "Internal candidates hearing about roles from job boards"
+        ]
+      }
+    },
+    {
+      "id": "08-entretiens-annuels",
+      "title": "Entretiens annuels",
+      "section": "",
+      "stage": "perform",
+      "language": "fr",
+      "last_edited": "2026-01-08",
+      "owner": {
+        "name": "Claire Morel",
+        "found_from": "owner_field"
+      },
+      "copies": [],
+      "levels": {
+        "clarity": 4,
+        "experience": 3,
+        "automation": 4
+      },
+      "score": 4,
+      "confidence": "high",
+      "summary": "Well run, with a clear calendar, automatic reminders and 91% completion. Missing a calibration step before the reviews feed pay decisions.",
+      "evidence": [
+        {
+          "area": "clarity",
+          "type": "good",
+          "finding": "Owner, trigger, end point, week-by-week calendar, automatic reminders and a completion rate tracked (91%).",
+          "location": "header, Calendrier"
+        },
+        {
+          "area": "clarity",
+          "type": "gap",
+          "finding": "No calibration between managers, although the reviews are used for the salary review.",
+          "location": "Après l'entretien"
+        },
+        {
+          "area": "experience",
+          "type": "gap",
+          "finding": "The legal career interview is merged into this review (see 'Entretien professionnel').",
+          "location": "related process"
+        },
+        {
+          "area": "automation",
+          "type": "good",
+          "finding": "Templates sent at launch, automatic reminders at S5 and S7, signatures and completion tracked in the HR system.",
+          "location": "Calendrier, Relances"
+        }
+      ],
+      "automation_ideas": [
+        {
+          "step": "Training needs",
+          "idea": "Needs entered in the review flow straight into the training request list",
+          "tool": "HR system"
+        }
+      ],
+      "slack": [],
+      "issues": [
+        "No calibration",
+        "Mixed with the legal career interview"
+      ],
+      "fixes": [
+        "Add a calibration meeting per department in week 8",
+        "Keep the career interview separate"
+      ],
+      "interview": {
+        "hypotheses": [
+          "Ratings vary a lot from one manager to another",
+          "Employees don't see the link between review and pay"
+        ],
+        "questions": [
+          "Do some managers rate everyone highly?",
+          "How are reviews used in the salary review today?",
+          "What do employees say about the self-assessment?"
+        ],
+        "signals": [
+          "Rating distributions very different between teams"
+        ]
+      }
+    },
+    {
+      "id": "09-revue-salaires",
+      "title": "Revue des salaires",
+      "section": "",
+      "stage": "perform",
+      "language": "fr",
+      "last_edited": "2026-02-02",
+      "owner": {
+        "name": "Claire Morel",
+        "found_from": "owner_field"
+      },
+      "copies": [],
+      "levels": {
+        "clarity": 4,
+        "experience": 4,
+        "automation": 3
+      },
+      "score": 4,
+      "confidence": "high",
+      "summary": "Dated, owned and published to everyone in January, with calibration and a guide for managers. A good model for the yearly cycle.",
+      "evidence": [
+        {
+          "area": "clarity",
+          "type": "good",
+          "finding": "Owner, trigger (end of annual reviews), end point (April payroll) and a dated calendar with owners.",
+          "location": "header, Calendrier 2026"
+        },
+        {
+          "area": "clarity",
+          "type": "good",
+          "finding": "Pay grid updated every year with market data; campaign reviewed by the leadership team afterwards.",
+          "location": "Grille salariale, Après la campagne"
+        },
+        {
+          "area": "experience",
+          "type": "good",
+          "finding": "Calendar published to all employees in January, and managers get a guide to announce decisions.",
+          "location": "Calendrier, Guide pour les managers"
+        },
+        {
+          "area": "experience",
+          "type": "gap",
+          "finding": "Employees don't see the pay ranges for their own role.",
+          "location": "Grille salariale"
+        },
+        {
+          "area": "automation",
+          "type": "gap",
+          "finding": "Proposals are entered in the compensation tool, but consolidation, checks and letters are done by hand.",
+          "location": "Calendrier 2026"
+        }
+      ],
+      "automation_ideas": [
+        {
+          "step": "Consistency checks",
+          "idea": "Automatic report on pay equity and position in range from the compensation tool",
+          "tool": "Compensation tool"
+        },
+        {
+          "step": "Letters",
+          "idea": "Individual letters generated from the final decisions and sent for e-signature",
+          "tool": "e-signature"
+        }
+      ],
+      "slack": [],
+      "issues": [
+        "Pay ranges not visible to employees"
+      ],
+      "fixes": [
+        "Share each employee's own range during the announcement",
+        "Add one question on the campaign to the next engagement survey"
+      ],
+      "interview": {
+        "hypotheses": [
+          "The calibration committee is what made the 2026 campaign run on time",
+          "Employees would trust decisions more if they saw their range"
+        ],
+        "questions": [
+          "What changed between the 2024 and 2026 campaigns?",
+          "How did managers use the announcement guide?",
+          "What would it take to show employees their range?"
+        ],
+        "signals": [
+          "Fewer questions on Slack in spring",
+          "Managers asking People for wording"
+        ]
+      }
+    },
+    {
+      "id": "10-entretien-professionnel",
+      "title": "Manuel RH · Entretien professionnel",
+      "section": "Entretien professionnel",
+      "stage": "engage",
+      "language": "fr",
+      "last_edited": "2025-09-01",
+      "owner": {
+        "name": "Sophie Martin",
+        "found_from": "owner_field"
+      },
+      "copies": [],
+      "levels": {
+        "clarity": 2,
+        "experience": 2,
+        "automation": 2
+      },
+      "score": 2,
+      "confidence": "high",
+      "summary": "Describes rules that changed in October 2025, and there is no tracking of who is due. A compliance risk.",
+      "evidence": [
+        {
+          "area": "clarity",
+          "type": "gap",
+          "finding": "States a 2-year rhythm and a 6-year review. Since the law of 24 October 2025 it is the 'entretien de parcours professionnel': within the first year, then every 4 years, with a review every 8 years.",
+          "location": "Rythme"
+        },
+        {
+          "area": "clarity",
+          "type": "gap",
+          "finding": "No tracking of due dates per employee, and no trigger for interviews after long absences.",
+          "location": "Comment on fait"
+        },
+        {
+          "area": "experience",
+          "type": "gap",
+          "finding": "Merged into the annual review, although it must not be about evaluating the person's work.",
+          "location": "Comment on fait"
+        },
+        {
+          "area": "automation",
+          "type": "gap",
+          "finding": "A section in the annual review template exists, but no tool tracks who is due, or the interviews owed after a long absence.",
+          "location": "Comment on fait"
+        }
+      ],
+      "automation_ideas": [
+        {
+          "step": "Due dates",
+          "idea": "HR system computes each employee's next due date (first year, then every 4 years) and reminds the manager",
+          "tool": "HR system"
+        },
+        {
+          "step": "Return from long absence",
+          "idea": "Return date triggers an interview request automatically",
+          "tool": "HR system"
+        }
+      ],
+      "slack": [],
+      "issues": [
+        "Outdated legal rules",
+        "No tracking of due dates",
+        "Merged with the annual review"
+      ],
+      "fixes": [
+        "Update the page to the new rules (have it checked by your legal adviser)",
+        "Track each employee's next due date in the HR system",
+        "Hold it as a separate conversation"
+      ],
+      "interview": {
+        "hypotheses": [
+          "Some new joiners will not have their first interview within their first year",
+          "Nobody can say today which employees are due"
+        ],
+        "questions": [
+          "Can you list who is due in the next 6 months?",
+          "How are returns from long absences handled?",
+          "Have you looked at the October 2025 changes?"
+        ],
+        "signals": [
+          "No list of due dates exists",
+          "Interviews only recorded inside annual reviews"
+        ]
+      }
+    },
+    {
+      "id": "11-enquete-engagement",
+      "title": "Enquête d'engagement",
+      "section": "",
+      "stage": "engage",
+      "language": "fr",
+      "last_edited": "2026-10-05",
+      "owner": {
+        "name": "Julien Petit",
+        "found_from": "owner_field"
+      },
+      "copies": [],
+      "levels": {
+        "clarity": 4,
+        "experience": 5,
+        "automation": 5
+      },
+      "score": 5,
+      "confidence": "high",
+      "summary": "The model to copy: owned, dated, measured, and improved three times this year from employee feedback.",
+      "evidence": [
+        {
+          "area": "clarity",
+          "type": "good",
+          "finding": "Owner, trigger, end point, day-by-day steps, and the process itself is reviewed every quarter.",
+          "location": "header, Étapes"
+        },
+        {
+          "area": "experience",
+          "type": "good",
+          "finding": "Results shared within 14 days, one action per team, follow-up before the next survey.",
+          "location": "Étapes"
+        },
+        {
+          "area": "experience",
+          "type": "good",
+          "finding": "Three changes made from feedback in 2026; participation 84%, eNPS up from +14 to +21.",
+          "location": "Mesure, Améliorations"
+        },
+        {
+          "area": "automation",
+          "type": "good",
+          "finding": "Survey sent on a fixed date, Slack bot reminders at D+3 and D+7, results by team and action tracking visible to all.",
+          "location": "Étapes, Améliorations"
+        }
+      ],
+      "automation_ideas": [
+        {
+          "step": "Team actions",
+          "idea": "Automatic reminder to managers who have not shared their action by D+21",
+          "tool": "Slack workflow"
+        }
+      ],
+      "slack": [],
+      "issues": [
+        "Team-level results need at least 5 answers, so small teams see nothing"
+      ],
+      "fixes": [
+        "Group small teams together so they also get results",
+        "Use this process as the template for the others"
+      ],
+      "interview": {
+        "hypotheses": [
+          "What makes this process work could be reused in training requests and offboarding"
+        ],
+        "questions": [
+          "What made the difference compared with other processes?",
+          "How long does it take you each quarter?",
+          "What would you copy into another process first?"
+        ],
+        "signals": []
+      }
+    },
+    {
+      "id": "12-depart-collaborateur",
+      "title": "Départ d'un collaborateur",
+      "section": "",
+      "stage": "offboard",
+      "language": "fr",
+      "last_edited": "2023-06-14",
+      "owner": {
+        "name": "Sophie Martin",
+        "found_from": "last_editor"
+      },
+      "copies": [],
+      "levels": {
+        "clarity": 1,
+        "experience": 1,
+        "automation": 1
+      },
+      "score": 1,
+      "confidence": "high",
+      "summary": "The process lives in one person's head. With 17 departures a year, it is the biggest single point of failure on the journey.",
+      "evidence": [
+        {
+          "area": "clarity",
+          "type": "gap",
+          "finding": "'Voir avec Sophie pour le détail': the process depends on one person.",
+          "location": "first line"
+        },
+        {
+          "area": "clarity",
+          "type": "gap",
+          "finding": "A list of topics with no order, no deadlines and no end point; not edited for more than 3 years.",
+          "location": "À penser"
+        },
+        {
+          "area": "experience",
+          "type": "gap",
+          "finding": "'Entretien de départ ?': no exit interview, so the company does not learn why people leave.",
+          "location": "À penser"
+        },
+        {
+          "area": "experience",
+          "type": "signal",
+          "finding": "7 Slack questions about equipment return and last payslip, 3 about who to tell about a resignation.",
+          "location": "Slack #ask-people"
+        },
+        {
+          "area": "automation",
+          "type": "gap",
+          "finding": "Everything is done by hand by one person: 'Voir avec Sophie'.",
+          "location": "first line"
+        }
+      ],
+      "automation_ideas": [
+        {
+          "step": "Resignation recorded",
+          "idea": "Recording the leaving date triggers a dated checklist for HR Ops, IT and the manager",
+          "tool": "HR system + Slack workflow"
+        },
+        {
+          "step": "Last day",
+          "idea": "Access removal scheduled for the last day, confirmed automatically by IT",
+          "tool": "IT / identity tool"
+        },
+        {
+          "step": "Exit interview",
+          "idea": "Exit survey sent automatically one week before the last day",
+          "tool": "Survey tool"
+        }
+      ],
+      "slack": [
+        {
+          "theme": "Equipment return and last payslip",
+          "count": 7
+        },
+        {
+          "theme": "Who to ask about a resignation",
+          "count": 3
+        }
+      ],
+      "issues": [
+        "Single point of failure",
+        "No exit interview",
+        "Access removal not dated: security risk"
+      ],
+      "fixes": [
+        "Write a dated checklist from resignation to last day with owners (HR Ops, IT, manager)",
+        "Remove access on the last day, confirmed by IT",
+        "Add a standard exit interview and review answers each quarter"
+      ],
+      "interview": {
+        "hypotheses": [
+          "When Sophie is away, departures are handled inconsistently",
+          "Some former employees kept access after leaving"
+        ],
+        "questions": [
+          "Walk me through the last departure, from resignation to last day",
+          "What happens when you are on holiday?",
+          "When are accounts closed?",
+          "Why was the exit interview never set up?"
+        ],
+        "signals": [
+          "Accounts still active after a last day",
+          "Departures where the last payslip was late"
+        ]
+      }
+    }
+  ],
+  "scoring_rule": "score = average of clarity, experience and automation levels, rounded half up; stage score = average of its process scores, rounded half up"
+}

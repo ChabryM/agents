@@ -1,0 +1,84 @@
+# Employee journey used by every skill of the process auditor.
+# Skills read stages from this file only. Edit it to rename stages, change
+# descriptions, or add keywords. Keep the `id` values stable: results refer to them.
+# Keywords are used to classify Notion pages and Slack messages (FR + EN, lower case).
+
+id: employee-journey
+name: Employee journey
+
+# Discovery passes: update-process-list searches the stages in these 4 pairs,
+# one pass per pair (in parallel when sub-agents are available).
+passes:
+  - [attract, recruit]
+  - [preboard, onboard]
+  - [develop, perform]
+  - [engage, offboard]
+
+stages:
+  - id: attract
+    name: Attract
+    description: Employer brand, job posts, referrals
+    typical_processes: [employer brand, job posting, sourcing, referrals]
+    keywords:
+      en: [employer brand, job post, job posting, job ad, careers page, sourcing, referral, referral bonus, talent pool]
+      fr: [marque employeur, offre d'emploi, annonce, page carrières, sourcing, cooptation, prime de cooptation, vivier]
+
+  - id: recruit
+    name: Recruit
+    description: Interviews, scorecards, offer
+    typical_processes: [hiring process, interviews, scorecards, offer, references]
+    keywords:
+      en: [hiring, hiring process, recruitment, recruiting, interview, scorecard, debrief, offer, offer letter, reference check, candidate, ats]
+      fr: [recrutement, processus de recrutement, entretien d'embauche, grille d'évaluation, débrief, offre, promesse d'embauche, prise de références, candidat]
+
+  - id: preboard
+    name: Pre-board
+    description: Contract, IT and admin before day one
+    typical_processes: [contract, admin & IT setup, welcome pack]
+    keywords:
+      en: [pre-boarding, preboarding, contract, employment contract, it setup, laptop, accounts, equipment, badge, welcome pack, before day one]
+      fr: [pré-boarding, préparation de l'arrivée, contrat de travail, dpae, matériel, ordinateur, comptes, badge, welcome pack, avant l'arrivée]
+
+  - id: onboard
+    name: Onboard
+    description: First day to end of trial period
+    typical_processes: [day one, buddy, 30/60/90 plan, end of trial period]
+    keywords:
+      en: [onboarding, day one, first day, buddy, "30/60/90", new joiner, probation, trial period, end of probation]
+      fr: [intégration, onboarding, premier jour, buddy, parrain, "30/60/90", nouvel arrivant, période d'essai, fin de période d'essai, rapport d'étonnement]
+
+  - id: develop
+    name: Develop
+    description: Training, career paths, mobility
+    typical_processes: [training requests, career paths, internal mobility]
+    keywords:
+      en: [training, learning, course, career path, career ladder, internal mobility, internal move, internal role, promotion path]
+      fr: [formation, demande de formation, plan de développement des compétences, parcours de carrière, mobilité interne, opco, cpf]
+
+  - id: perform
+    name: Perform & reward
+    description: Reviews, pay, promotions
+    typical_processes: ["1:1s", performance reviews, salary review, promotions]
+    keywords:
+      en: [one-on-one, "1:1", performance review, annual review, objectives, okr, calibration, salary review, compensation, pay, bonus, promotion]
+      fr: [entretien annuel, entretien d'évaluation, objectifs, calibration, revue des salaires, rémunération, augmentation, prime, promotion]
+
+  - id: engage
+    name: Engage & retain
+    description: Surveys, recognition, career interviews
+    typical_processes:
+      - engagement survey
+      - recognition
+      - wellbeing
+      - mandatory career interview (French "entretien de parcours professionnel", formerly "entretien professionnel")
+    keywords:
+      en: [engagement survey, pulse survey, enps, recognition, wellbeing, well-being, career interview, retention]
+      fr: [enquête d'engagement, baromètre, pulse, enps, reconnaissance, qualité de vie au travail, qvct, bien-être, entretien professionnel, entretien de parcours professionnel]
+
+  - id: offboard
+    name: Offboard & alumni
+    description: Resignation to last day, alumni
+    typical_processes: [resignation, handover, exit interview, alumni]
+    keywords:
+      en: [offboarding, resignation, leaver, departure, last day, handover, exit interview, alumni, equipment return]
+      fr: [départ, démission, rupture conventionnelle, offboarding, dernier jour, passation, entretien de départ, entretien de sortie, solde de tout compte, alumni, restitution du matériel]

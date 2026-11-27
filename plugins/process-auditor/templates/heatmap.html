@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process audit: employee journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* Journey heatmap: a transit line of 8 stations, each lit red to green by its stage score.
+   White, black ink, signal red for pitfalls, green for mature, sand in between. Archivo wide 800 + Archivo text. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#eeeeee);--mute:light-dark(#5c5c5c,#a3a3a3);--rule:light-dark(#d9d9d9,#2c2c2c);--panel:light-dark(#f4f4f2,#171717);--red:#e4002b;--l1:light-dark(#e4002b,#ff2f55);--l2:light-dark(#f59aa8,#8e2a3c);--l3:light-dark(#ece4cf,#3d3a30);--l4:light-dark(#9fdcab,#2b6a3a);--l5:light-dark(#178a47,#3cc274);--on1:#fff;--on5:light-dark(#fff,#06140b)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);text-wrap:balance}
+h2{font-size:24px}
+h3{font-size:22px;line-height:1.15}
+a,button{color:inherit}
+button{font:inherit}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:8px solid var(--ink)}
+.meta{color:var(--mute);font-size:14px;margin:0 0 12px}
+.lede{font-size:17px;max-width:60ch;margin:14px 0 0}
+.tile:focus-visible,.pbtn:focus-visible,.tab:focus-visible,.copy:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));margin-top:18px;border-top:1px solid var(--rule)}
+.fig1{padding:12px 16px 4px 0;border-right:1px solid var(--rule)}
+.fig1:last-child{border-right:0}
+.fig1 b{display:block;font-size:clamp(28px,3.6vw,40px);font-stretch:112%;font-weight:800;line-height:1;white-space:nowrap}
+.fig1 span{font-size:14px;color:var(--mute)}
+.fig1.red b{color:var(--l1)}.fig1.green b{color:var(--l5)}
+.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px;margin-top:8px}
+.tile{position:relative;text-align:left;border:0;background:var(--panel);border-radius:6px;padding:30px 16px 16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:190px;border-top:6px solid var(--ink);transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile::before{content:"";position:absolute;top:-15px;left:16px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--ink)}
+.tile.sel{box-shadow:inset 0 0 0 3px var(--ink)}
+.tname{display:flex;justify-content:space-between;align-items:start;gap:8px}
+.tname b{font-size:19px;font-stretch:112%;line-height:1.15}
+.tdesc{font-size:13px;color:var(--mute);margin:0}
+.tile.s1 .tdesc,.tile.s5 .tdesc{color:inherit;opacity:.85}
+.plist{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.plist li{display:flex;gap:8px;align-items:start;font-size:14px;line-height:1.3}
+.empty{font-size:14px;color:var(--mute);font-style:italic;margin-top:auto}
+.chip{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:3px;font-weight:800;font-size:14px;flex:none;border:1.5px solid var(--rule);background:var(--bg)}
+.chip.err{border-color:var(--l1);color:var(--l1)}
+.big{min-width:44px;height:44px;font-size:24px;font-stretch:112%;border:0}
+.s1{background:var(--l1);color:var(--on1)}.s2{background:var(--l2);color:var(--ink)}.s3{background:var(--l3);color:var(--ink)}.s4{background:var(--l4);color:var(--ink)}.s5{background:var(--l5);color:var(--on5)}
+.tile.s1,.tile.s2,.tile.s3,.tile.s4,.tile.s5{border-top-color:var(--ink)}
+.tile .chip.s1,.tile .chip.s2,.tile .chip.s3,.tile .chip.s4,.tile .chip.s5{border-color:var(--ink)}
+.tile.gapt{background:repeating-linear-gradient(135deg,var(--panel) 0 8px,var(--bg) 8px 16px)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:20px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:6px}
+.detail{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,3vw,40px);border-top:3px solid var(--ink);padding-top:22px}
+.plist2{list-style:none;margin:14px 0 0;padding:0}
+.plist2 li{border-top:1px solid var(--rule)}
+.pbtn{width:100%;background:none;border:0;padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:12px;text-align:left;cursor:pointer;min-height:44px}
+.pbtn.on .pt{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--red)}
+.pt{font-weight:700;line-height:1.25}
+.ps{font-size:14px;color:var(--mute);margin-top:2px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--rule);border-radius:3px;padding:0 6px;margin-left:6px;color:var(--mute);vertical-align:2px;font-weight:400}
+.card{background:var(--panel);border-radius:6px;padding:22px clamp(16px,2vw,26px)}
+.scorebox{display:flex;gap:14px;align-items:center;border-radius:4px;padding:12px 14px;margin:14px 0}
+.scorebox b{font-size:34px;font-stretch:112%;font-weight:800;line-height:1}
+.scorebox span{font-size:14px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--ink);margin-top:14px}
+.tab{background:none;border:0;padding:10px 12px;cursor:pointer;font-weight:700;min-height:44px;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tab[aria-selected=true]{border-color:var(--red)}
+.ev{list-style:none;padding:0;margin:12px 0 0}
+.ev li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--rule);font-size:15px}
+.ev .k{font-weight:800;text-align:center}
+.ev small{display:block;color:var(--mute);font-size:13px}
+.k.minus{color:var(--l1)}.k.plus{color:var(--l5)}.k.signal{color:var(--mute)}
+.card h4{font-size:15px;margin:18px 0 4px}
+.card ol,.card ul.plain{margin:4px 0 0;padding-left:20px;font-size:15px}
+.card li{margin:4px 0}
+.copy{margin-top:16px;background:var(--ink);color:var(--bg);border:0;border-radius:4px;padding:10px 16px;cursor:pointer;min-height:44px;font-weight:700}
+.hint{color:var(--mute);margin:10px 0 0}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.detail{grid-template-columns:1fr}.route{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.route{grid-template-columns:1fr}.tile{min-height:0}.fig1{border-right:0;border-bottom:1px solid var(--rule)}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+
+.views{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:3px;gap:2px;margin:0 0 18px}
+.views button{border:0;background:none;border-radius:999px;padding:6px 18px;min-height:38px;font-weight:800;font-stretch:112%;cursor:pointer;color:var(--ink)}
+.views button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.views button:focus-visible,.ocard:focus-visible,.obtn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.chip.wait{color:var(--mute)}
+.cov{font-size:12px;color:var(--mute);margin-top:auto;padding-top:6px}
+.owners{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:8px}
+.ocard{text-align:left;border:0;background:var(--panel);border-radius:6px;padding:16px;border-top:6px solid var(--ink);display:flex;flex-direction:column;gap:10px;cursor:pointer}
+.ocard.sel{box-shadow:inset 0 0 0 3px var(--ink)}
+.ocard.noowner{background:repeating-linear-gradient(135deg,var(--panel) 0 8px,var(--bg) 8px 16px);border-top-color:var(--red)}
+.ohead{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center}
+.ohead b{font-size:18px;font-stretch:112%;line-height:1.15;display:block}
+.ohead small{color:var(--mute);font-size:13px}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-stretch:112%;font-size:17px;overflow:hidden;flex:none;color:#fff}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar.none{background:var(--bg);color:var(--l1);border:2px dashed var(--l1)}
+.obtn{width:100%;background:none;border:0;padding:4px 0;display:flex;gap:8px;align-items:start;text-align:left;cursor:pointer;font-size:14px;line-height:1.3}
+.obtn.on span:last-child{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--red)}
+.copies{font-size:14px;margin:10px 0 0;padding:8px 10px;border-left:3px solid var(--red);background:var(--bg)}
+.brief{font-size:15px;margin-top:12px}
+.brief h1,.brief h2{font-size:17px;margin:16px 0 4px}.brief h3{font-size:15px;margin:12px 0 4px}
+.brief p{margin:6px 0}.brief ul,.brief ol{margin:4px 0;padding-left:20px}
+.brief pre{white-space:pre-wrap;font:13px/1.4 ui-monospace,monospace;background:var(--bg);padding:8px;border-radius:4px}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <p class="meta" id="meta"></p>
+  <h1 id="headline">Employee journey</h1>
+  <p class="lede" id="lede"></p>
+  <div class="figs" id="figs"></div>
+</div></header>
+
+<main class="band" style="padding-top:12px"><div class="wrap">
+  <div class="views" role="group" aria-label="View"><button id="v-journey" aria-pressed="true">Journey</button><button id="v-owners" aria-pressed="false">By owner</button></div>
+  <div id="journeyview">
+    <div class="route" id="route"></div>
+    <div class="legend" id="legend"></div>
+    <p class="note">A stage's colour is the average score of its processes. Each process keeps its own score, so a weak one is never hidden behind a good one.</p>
+  </div>
+  <div id="ownerview" hidden>
+    <div class="owners" id="owners"></div>
+    <p class="note">Owners sorted by their average score, lowest first. "No named owner" groups processes with no owner on the page (owner guessed from the last editor, or none).</p>
+  </div>
+  <section class="detail" id="detail" aria-live="polite" style="margin-top:28px"></section>
+</div></main>
+
+<footer class="band" style="padding-top:0"><div class="wrap note"><p style="margin:0" id="foot"></p></div></footer>
+
+<script>
+/* The heatmap skill replaces the next line's placeholder with the audit data:
+   results.json once scored, process-list.json before, or just company/team/stages at first.
+   Same shape as demo/expected-results.json. Optional extra fields:
+   stages[].description, scale_names (5 names), owners {name: {photo: "data:image/..."}},
+   processes[].interview.brief (Markdown). */
+const DATA = /*__RESULTS_JSON__*/{"company":"","team":"","audited_on":"","journey":"Employee journey","stages":[],"processes":[]};
+
+const STAGE_DESC = {attract:"Employer brand, job posts, referrals",recruit:"Interviews, scorecards, offer",preboard:"Contract, IT and admin before day one",onboard:"First day to end of trial period",develop:"Training, career paths, mobility",perform:"Reviews, pay, promotions",engage:"Surveys, recognition, career interviews",offboard:"Resignation to last day, alumni"};
+const STAGE_NAMES = {attract:"Attract",recruit:"Recruit",preboard:"Pre-board",onboard:"Onboard",develop:"Develop",perform:"Perform & reward",engage:"Engage & retain",offboard:"Offboard & alumni"};
+const STAGES = (DATA.stages && DATA.stages.length) ? DATA.stages : Object.keys(STAGE_NAMES).map(id => ({id, name:STAGE_NAMES[id]}));
+const PROCS = DATA.processes || [];
+const NAMES = DATA.scale_names || ["Ad hoc","Documented","Owned","Smooth","Loved"];
+const COV = (DATA.coverage && DATA.coverage.stages) || {};
+const PHOTOS = DATA.owners || {};
+const AREAS = {clarity:"Clarity & ownership", experience:"Experience", automation:"Automation"};
+const NO_OWNER = "No named owner";
+const desc = s => s.description || STAGE_DESC[s.id] || "";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const fmtDate = d => { if(!d) return "unknown date"; const x = new Date(String(d).slice(0,10) + "T12:00:00"); return isNaN(x) ? "unknown date" : x.toLocaleDateString("en-GB",{month:"short",year:"numeric"}); };
+const round = x => Math.floor(x + 0.5);
+const ok = p => !p.failed && Number.isInteger(p.score);
+const listed = PROCS.length > 0;
+const anyScored = PROCS.some(ok);
+const inStage = id => PROCS.filter(p => p.stage === id);
+const avg = ps => ps.length ? ps.reduce((a,p) => a + p.score, 0) / ps.length : null;
+const stageScore = id => { const a = avg(inStage(id).filter(ok)); return a === null ? null : round(a); };
+const weakest = () => { let w = null; for(const s of STAGES){ const sc = stageScore(s.id); if(sc === null) continue; const lo = Math.min(...inStage(s.id).filter(ok).map(p => p.score)); if(!w || sc < w.sc || (sc === w.sc && lo <= w.lo)) w = {s, sc, lo}; } return w; };
+const named = p => p.owner && p.owner.found_from === "owner_field" && p.owner.name;
+const inputs = p => { const l = p.levels || {}; return l.automation !== undefined ? `clarity &amp; ownership (${esc(l.clarity)}), experience (${esc(l.experience)}) and automation (${esc(l.automation)})` : `clarity &amp; ownership (${esc(l.clarity)}) and experience (${esc(l.experience)})`; };
+const ownerKey = p => named(p) ? p.owner.name : NO_OWNER;
+const st = {view:"journey", stage:null, owner:null, proc:null, tab:"analysis"};
+
+/* ---------- owners ---------- */
+function ownerGroups(){
+  const m = new Map();
+  for(const p of PROCS){ const k = ownerKey(p); if(!m.has(k)) m.set(k, []); m.get(k).push(p); }
+  const g = [...m].map(([name, ps]) => ({name, ps, avg: avg(ps.filter(ok))}));
+  g.sort((a,b) => (a.avg ?? 99) - (b.avg ?? 99) || (a.name === NO_OWNER ? -1 : b.name === NO_OWNER ? 1 : a.name.localeCompare(b.name)));
+  return g;
+}
+const HUES = ["#5b6cff","#d9480f","#0b7285","#862e9c","#2b8a3e","#c2255c","#5c7cfa","#e67700"];
+const hue = n => HUES[[...n].reduce((a,c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % HUES.length];
+const initials = n => n.split(/[\s-]+/).filter(Boolean).map(w => w[0]).slice(0,2).join("").toUpperCase();
+function avatar(name){
+  if(name === NO_OWNER) return `<span class="avatar none" aria-hidden="true">?</span>`;
+  const ph = PHOTOS[name] && PHOTOS[name].photo;
+  if(ph && /^data:image\/(png|jpe?g|gif|webp);base64,/.test(ph)) return `<span class="avatar"><img src="${esc(ph)}" alt=""></span>`;
+  return `<span class="avatar" style="background:${hue(name)}" aria-hidden="true">${esc(initials(name))}</span>`;
+}
+
+/* ---------- header ---------- */
+function renderHead(){
+  $("meta").textContent = ["Process audit", DATA.company, DATA.team, DATA.audited_on && anyScored ? "audited " + fmtDate(DATA.audited_on) : ""].filter(Boolean).join(" · ");
+  const done = PROCS.filter(ok);
+  const green = done.filter(p => p.score >= 4).length, red = done.filter(p => p.score <= 2).length;
+  const gaps = STAGES.filter(s => !inStage(s.id).length).length;
+  const noOwner = PROCS.filter(p => !named(p)).length;
+  const copies = PROCS.reduce((a,p) => a + (p.copies || []).length, 0);
+  const manual = done.filter(p => p.levels && p.levels.automation === 1).length;
+  const slack = PROCS.reduce((a,p) => a + (p.slack || []).reduce((b,s) => b + (+s.count || 0), 0), 0);
+  let figs;
+  if(anyScored){
+    const w = weakest();
+    $("headline").textContent = `${green} of ${PROCS.length} processes are efficient, ${red} need work.` + (w && w.sc <= 3 ? ` ${w.s.name} is the weakest stage.` : "");
+    $("lede").textContent = "Click a stage, or switch to By owner, then a process to see why it got its score and how to prepare the conversation with its owner.";
+    figs = [[PROCS.length,"processes found",""],[gaps, gaps === 1 ? "stage with nothing written" : "stages with nothing written", gaps ? "red" : ""],[noOwner,"processes without a named owner",""],[green,"efficient, score 4 or 5","green"],[red,"need work, score 1 or 2","red"],[slack,"Slack questions on these topics, 90 days",""],[manual, manual === 1 ? "fully manual process" : "fully manual processes", manual ? "red" : ""]];
+  } else if(listed){
+    $("headline").textContent = `${PROCS.length} processes found along the employee journey`;
+    $("lede").textContent = "Nothing is scored yet. Click a stage to see its processes. Next: “Score every process and show me the journey heatmap.”";
+    const c = DATA.coverage || {};
+    figs = [[PROCS.length,"processes found",""],[gaps, gaps === 1 ? "stage with nothing written" : "stages with nothing written", gaps ? "red" : ""],[noOwner,"processes without a named owner",""],[copies, copies === 1 ? "older copy merged" : "older copies merged",""],[c.pages_read ?? "–","pages read",""],[c.searches ?? "–","searches",""]];
+  } else {
+    $("headline").textContent = DATA.company ? `${DATA.company}: employee journey` : "Employee journey";
+    $("lede").textContent = "Eight stages, from the first job post to the last day. Next: “Update my processes list.” The auditor finds every process and sorts it into its stage.";
+    figs = [["–","processes found",""],["–","stages with nothing written",""],["–","processes without a named owner",""],["–","efficient, score 4 or 5",""],["–","need work, score 1 or 2",""]];
+  }
+  $("figs").innerHTML = figs.map(([b,s,c]) => `<div class="fig1 ${c}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  $("legend").innerHTML = NAMES.map((n,i) => `<span><i class="s${i+1}"></i>${i+1} ${esc(n)}</span>`).join("") + `<span><i style="background:repeating-linear-gradient(135deg,var(--panel) 0 3px,var(--bg) 3px 6px);border:1px solid var(--rule)"></i>No process found</span>`;
+  $("foot").textContent = "Score = average of clarity & ownership, experience and automation, rounded half up. Efficient = 4 or 5; need work = 1 or 2. Slack evidence is anonymous counts by topic from public channels. Read-only: nothing was changed in Notion or Slack.";
+}
+function chip(p){ return ok(p) ? `<span class="chip s${p.score}">${p.score}</span>` : p.failed ? `<span class="chip err" title="Could not be scored">!</span>` : `<span class="chip wait" aria-label="not scored">·</span>`; }
+
+/* ---------- journey view ---------- */
+function renderRoute(){
+  $("route").innerHTML = STAGES.map(s => {
+    const ps = inStage(s.id), sc = stageScore(s.id), cv = COV[s.id];
+    const cls = sc ? ` s${sc}` : (listed && !ps.length ? " gapt" : "");
+    const body = ps.length ? `<ul class="plist">${ps.map(p => `<li>${chip(p)}<span>${esc(p.title)}</span></li>`).join("")}</ul>`
+      : `<p class="empty">${listed ? "No process found" : "No processes loaded yet"}</p>`;
+    const cov = cv && !anyScored ? `<p class="cov">Search coverage: ${esc(cv.confidence)}</p>` : "";
+    return `<div role="button" tabindex="0" class="tile${cls}${st.view === "journey" && st.stage === s.id ? " sel" : ""}" data-s="${esc(s.id)}" aria-label="${esc(s.name)}${sc ? ", average score " + sc : ps.length ? "" : ", no process found"}"><span class="tname"><b>${esc(s.name)}</b>${sc ? `<span class="chip big s${sc}">${sc}</span>` : ""}</span><p class="tdesc">${esc(desc(s))}</p>${body}${cov}</div>`;
+  }).join("");
+}
+
+/* ---------- owner view ---------- */
+function renderOwners(){
+  const g = ownerGroups();
+  $("owners").innerHTML = g.length ? g.map(o => {
+    const a = o.avg === null ? null : round(o.avg);
+    const n = o.ps.length;
+    return `<div role="button" tabindex="0" class="ocard${o.name === NO_OWNER ? " noowner" : ""}${st.view === "owners" && st.owner === o.name ? " sel" : ""}" data-o="${esc(o.name)}" aria-label="${esc(o.name)}, ${n} processes${a ? ", average score " + a : ""}">
+      <span class="ohead">${avatar(o.name)}<span><b>${esc(o.name)}</b><small>${n} ${n === 1 ? "process" : "processes"}${o.avg !== null ? " · average " + o.avg.toFixed(1) : ""}</small></span>${a ? `<span class="chip big s${a}">${a}</span>` : ""}</span>
+      <ul class="plist">${o.ps.map(p => `<li><button class="obtn${st.proc === p.id ? " on" : ""}" data-p="${esc(p.id)}" data-o="${esc(o.name)}">${chip(p)}<span>${esc(p.title)}</span></button></li>`).join("")}</ul></div>`;
+  }).join("") : `<p class="hint">No processes loaded yet.</p>`;
+}
+
+/* ---------- detail panel ---------- */
+const ownerLine = p => { const o = p.owner || {}; return named(p) ? "Owner: " + esc(o.name) : o.name ? "No named owner (last edited by " + esc(o.name) + ")" : "No named owner"; };
+const list = (a, tag) => `<${tag}${tag === "ul" ? ' class="plain"' : ""}>${(a || []).map(i => `<li>${esc(i)}</li>`).join("")}</${tag}>`;
+function md(text){
+  const out = []; let listTag = null; const close = () => { if(listTag){ out.push(`</${listTag}>`); listTag = null; } };
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+  const lines = String(text || "").split("\n"); let table = [];
+  const flush = () => { if(table.length){ close(); out.push(`<pre>${esc(table.join("\n"))}</pre>`); table = []; } };
+  for(const l of lines){
+    if(/^\s*\|/.test(l)){ table.push(l); continue; } flush();
+    let m;
+    if((m = l.match(/^(#{1,3})\s+(.*)/))){ close(); out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); }
+    else if((m = l.match(/^\s*[-*]\s+(.*)/))){ if(listTag !== "ul"){ close(); out.push("<ul>"); listTag = "ul"; } out.push(`<li>${inline(m[1])}</li>`); }
+    else if((m = l.match(/^\s*\d+\.\s+(.*)/))){ if(listTag !== "ol"){ close(); out.push("<ol>"); listTag = "ol"; } out.push(`<li>${inline(m[1])}</li>`); }
+    else if(/^\s*(>|---|<!--)/.test(l)){ close(); if(l.trim().startsWith(">")) out.push(`<p><i>${inline(l.replace(/^\s*>\s?/,""))}</i></p>`); }
+    else if(l.trim()){ close(); out.push(`<p>${inline(l)}</p>`); }
+  }
+  flush(); close(); return out.join("");
+}
+function procCard(p){
+  const link = p.url && /^https:\/\//.test(p.url) ? ` · <a href="${esc(p.url)}" target="_blank" rel="noopener">Open in Notion</a>` : "";
+  const cps = p.copies || [];
+  const copies = cps.length ? `<p class="copies"><b>${cps.length} other ${cps.length === 1 ? "copy" : "copies"} merged:</b> ${cps.map(c => (c.url && /^https:\/\//.test(c.url) ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a>` : esc(c.title)) + ` (edited ${esc(fmtDate(c.last_edited))})`).join(", ")}</p>` : "";
+  const top = `<h3>${esc(p.title)}<span class="tag">${esc((p.language || "").toUpperCase())}</span></h3><p class="ps" style="margin-top:6px">${ownerLine(p)} · Last edited ${esc(fmtDate(p.last_edited))}${link}</p>${copies}`;
+  if(!ok(p)) return `<div class="card">${top}<p class="hint">${p.failed ? "This process could not be scored: " + esc(p.failed) + "." : "Not scored yet. Next: “Score every process and show me the journey heatmap.”"}</p></div>`;
+  const sign = e => e.type === "good" ? ["plus","+"] : e.type === "gap" ? ["minus","−"] : ["signal","≈"];
+  const ev = (p.evidence || []).map(e => { const [c,g] = sign(e); return `<li><span class="k ${c}" aria-label="${esc(e.type)}">${g}</span><span>${esc(e.finding)}<small>${esc(AREAS[e.area] || e.area)} · ${esc(e.location)}</small></span></li>`; }).join("");
+  const sl = p.slack || [], iv = p.interview || {hypotheses:[],questions:[],signals:[]};
+  const analysis = `<ul class="ev">${ev}</ul>` +
+    (sl.length ? `<h4>Slack evidence (anonymous counts)</h4><ul class="plain">${sl.map(x => `<li>${esc(x.theme)}: <b>${esc(x.count)}</b> messages</li>`).join("")}</ul>` : "") +
+    ((p.automation_ideas || []).length ? `<h4>What could be automated</h4><ul class="plain">${p.automation_ideas.map(a => `<li><b>${esc(a.step)}</b>: ${esc(a.idea)}${a.tool ? ` <span class="tag">${esc(a.tool)}</span>` : ""}</li>`).join("")}</ul>` : "") +
+    ((p.issues || []).length ? `<h4>${p.score >= 4 ? "What could still improve" : "Issues"}</h4>${list(p.issues,"ul")}` : "") +
+    ((p.fixes || []).length ? `<h4>Proposed fixes, to discuss with the owner</h4>${list(p.fixes,"ol")}` : "");
+  const interview = iv.brief ? `<div class="brief">${md(iv.brief)}</div><button class="copy" id="copy">Copy the interview brief</button> <span class="note" id="copied" role="status"></span><pre id="brieftext" hidden></pre>`
+    : `<p style="margin:12px 0 0;font-size:15px">A conversation with ${esc((p.owner && p.owner.name) || "the process owner")}, not a verdict. Start by asking why the process is the way it is, then test each hypothesis.</p><h4>Hypotheses to test</h4>${list(iv.hypotheses,"ol")}<h4>Questions, easiest first</h4>${list(iv.questions,"ol")}` +
+      ((iv.signals || []).length ? `<h4>Signs that would confirm it</h4>${list(iv.signals,"ul")}` : "") +
+      `<button class="copy" id="copy">Copy the interview brief</button> <span class="note" id="copied" role="status"></span><pre id="brieftext" hidden></pre>`;
+  return `<div class="card">${top}
+    <div class="scorebox s${p.score}"><b>${p.score}</b><span><b style="font-size:17px">${esc(NAMES[p.score-1])}</b><br>Average of ${inputs(p)}</span></div>
+    <p style="margin:0">${esc(p.summary)}</p>
+    <div class="tabs" role="tablist"><button class="tab" role="tab" id="t-analysis" aria-selected="${st.tab === "analysis"}" data-t="analysis">Why this score</button><button class="tab" role="tab" id="t-interview" aria-selected="${st.tab === "interview"}" data-t="interview">Owner interview${iv.brief ? " · brief ready" : ""}</button></div>
+    <div role="tabpanel">${st.tab === "analysis" ? analysis : interview}</div></div>`;
+}
+const procRow = p => `<li><button class="pbtn${st.proc === p.id ? " on" : ""}" data-p="${esc(p.id)}"><span><span class="pt">${esc(p.title)}</span><span class="tag">${esc((p.language || "").toUpperCase())}</span><div class="ps">${st.view === "owners" ? esc(STAGE_NAMES[p.stage] || p.stage) : (named(p) ? "Owner: " + esc(p.owner.name) : "No named owner")} · edited ${esc(fmtDate(p.last_edited))}</div></span>${chip(p)}</button></li>`;
+function renderDetail(){
+  const box = $("detail");
+  let left, ps;
+  if(st.view === "owners"){
+    if(!st.owner){ box.innerHTML = `<div><h2>Owner details</h2><p class="hint">Click an owner card, or one of their processes, to see the details here.</p></div><div></div>`; return; }
+    const g = ownerGroups().find(o => o.name === st.owner); ps = g ? g.ps : [];
+    left = `<div><p class="meta">Process owner</p><h2>${esc(st.owner)}</h2><p class="hint" style="margin-top:6px">${ps.length} ${ps.length === 1 ? "process" : "processes"}${g && g.avg !== null ? ` · average score <b>${g.avg.toFixed(1)}</b>` : ""}${st.owner === NO_OWNER ? " · nobody is named on these pages" : ""}</p><ul class="plist2">${ps.map(procRow).join("")}</ul></div>`;
+  } else {
+    if(!st.stage){ box.innerHTML = `<div><h2>Stage details</h2><p class="hint">Click a stage on the journey to see its processes here.</p></div><div></div>`; return; }
+    const s = STAGES.find(x => x.id === st.stage), sc = stageScore(s.id), cv = COV[s.id]; ps = inStage(s.id);
+    left = `<div><p class="meta">Journey stage</p><h2>${esc(s.name)}</h2><p class="hint" style="margin-top:6px">${esc(desc(s))}${sc ? ` · average score <b>${sc}</b>` : ""}</p>` +
+      (cv ? `<p class="note" style="margin:8px 0 0">Search coverage: <b>${esc(cv.confidence)}</b> — ${esc(cv.note)}</p>` : "") +
+      (ps.length ? `<ul class="plist2">${ps.map(procRow).join("")}</ul>` : `<p style="margin-top:14px">${listed ? esc(s.gap || "No process found for this stage.") : "Update the processes list to see what is documented here."}</p>`) + `</div>`;
+  }
+  const p = ps.find(x => x.id === st.proc);
+  const right = p ? procCard(p) : ps.length ? `<div class="card"><p class="hint" style="margin:0">Click a process to see ${anyScored ? "its score, the evidence behind it and the owner interview" : "its details"}.</p></div>` : `<div></div>`;
+  box.innerHTML = left + right;
+}
+function briefText(p){
+  const iv = p.interview || {hypotheses:[],questions:[],signals:[]};
+  if(iv.brief) return iv.brief;
+  const n = a => (a || []).map((h,i) => `${i+1}. ${h}`);
+  return [`Interview brief: ${p.title}`, `Owner: ${(p.owner && p.owner.name) || "unknown"}`, `Score: ${p.score}/5 (${NAMES[p.score-1]}), average of ${inputs(p).replace(/&amp;/g,"&")}`, "", p.summary, "",
+    "Start by asking why the process is the way it is.", "", "Hypotheses to test:", ...n(iv.hypotheses), "", "Questions, easiest first:", ...n(iv.questions), "",
+    ...((iv.signals || []).length ? ["Signs that would confirm it:", ...(iv.signals).map(s => "- " + s), ""] : []), "Proposed fixes, to discuss:", ...n(p.fixes),
+    ...((p.automation_ideas || []).length ? ["", "What could be automated:", ...p.automation_ideas.map(a => `- ${a.step}: ${a.idea}${a.tool ? " (" + a.tool + ")" : ""}`)] : [])].join("\n");
+}
+function setView(v){
+  st.view = v; st.proc = null; st.tab = "analysis";
+  $("v-journey").setAttribute("aria-pressed", v === "journey"); $("v-owners").setAttribute("aria-pressed", v === "owners");
+  $("journeyview").hidden = v !== "journey"; $("ownerview").hidden = v !== "owners";
+  render();
+}
+function render(){ renderHead(); renderRoute(); renderOwners(); renderDetail(); }
+$("v-journey").addEventListener("click", () => setView("journey"));
+$("v-owners").addEventListener("click", () => setView("owners"));
+document.addEventListener("click", e => {
+  const ob = e.target.closest(".obtn");
+  if(ob){ st.owner = ob.dataset.o; st.proc = ob.dataset.p; st.tab = "analysis"; renderOwners(); renderDetail(); $("detail").scrollIntoView({block:"start"}); return; }
+  const oc = e.target.closest(".ocard");
+  if(oc){ st.owner = oc.dataset.o; st.proc = null; st.tab = "analysis"; renderOwners(); renderDetail(); if(innerWidth <= 900) $("detail").scrollIntoView({block:"start"}); return; }
+  const t = e.target.closest(".tile");
+  if(t){ st.stage = t.dataset.s; st.proc = null; st.tab = "analysis"; renderRoute(); renderDetail(); if(innerWidth <= 900) $("detail").scrollIntoView({block:"start"}); return; }
+  const pb = e.target.closest(".pbtn");
+  if(pb){ st.proc = pb.dataset.p; st.tab = "analysis"; renderOwners(); renderDetail(); return; }
+  const tb = e.target.closest(".tab");
+  if(tb){ st.tab = tb.dataset.t; renderDetail(); $("t-" + st.tab).focus(); return; }
+  if(e.target.id === "copy"){
+    const p = PROCS.find(x => x.id === st.proc), text = briefText(p);
+    const done = m => { const s = $("copied"); if(s) s.textContent = m; };
+    const fallback = () => { const pre = $("brieftext"); pre.textContent = text; pre.hidden = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done("Copy is blocked here: the brief is shown and selected, press Ctrl+C / Cmd+C."); };
+    try{ navigator.clipboard.writeText(text).then(() => done("Copied."), fallback); }catch(err){ fallback(); }
+  }
+});
+document.addEventListener("keydown", e => { const t = e.target.closest(".tile,.ocard"); if(t && e.target === t && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); t.click(); } });
+render();
+</script>
+</body>
+</html>

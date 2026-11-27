@@ -1,0 +1,18 @@
+{
+  "name": "process-auditor",
+  "version": "1.0.0",
+  "description": "Audits a People team's processes along the employee journey, gives each process one score from 1 to 5 with evidence, shows the journey as a heatmap, and prepares the conversation with the owner of a weak process. Read-only on Notion and Slack.",
+  "author": {
+    "name": "ChabryM"
+  },
+  "license": "MIT",
+  "keywords": [
+    "hr",
+    "people",
+    "process",
+    "audit",
+    "employee-journey",
+    "notion",
+    "slack"
+  ]
+}
